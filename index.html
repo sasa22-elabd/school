@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Smart Environmental Air Control — Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- شاشة بوت -->
+<div id="bootScreen" class="boot-screen">
+  <div class="boot-content">
+    <h1>Cyber Environmental Control</h1>
+    <p id="bootText">Initializing System...</p>
+    <div class="loader"></div>
+    <button id="enterBtn" class="enter-btn">ابدأ النظام</button>
+  </div>
+</div>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>نظام ذكي لمراقبة جودة الهواء</h1>
+      <p>Smart Environmental Air Control — V3 Advanced</p>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn" class="control-btn accent">تشغيل</button>
+      <button id="stopBtn" class="control-btn">إيقاف</button>
+      <button id="resetBtn" class="control-btn">إعادة تشغيل</button>
+      <button id="snapshotBtn" class="control-btn">لقطة JSON</button>
+      <button id="exportBtn" class="control-btn">تصدير CSV</button>
+      <button id="goToSensor" class="control-btn">الحساس الحقيقي</button>
+    </div>
+  </header>
+
+  <main class="grid">
+
+    <section class="card big">
+      <div class="card-head">
+        <h2>مؤشر جودة الهواء (AQI)</h2>
+        <div class="mode">
+          <button id="autoBtn" class="mode-btn active">تلقائي</button>
+          <button id="manualBtn" class="mode-btn">يدوي</button>
+        </div>
+      </div>
+
+      <div class="aqi-wrap">
+        <div id="aqiCircle" class="aqi-circle">
+          <div class="aqi-inner">
+            <span id="aqiValue">0</span>
+            <small>A Q I</small>
+          </div>
+        </div>
+
+        <div class="status-box">
+          <p id="aqiStatus">—</p>
+          <p class="hint" id="hintText">النظام جاهز…</p>
+          <div class="fan" id="fan">🌀</div>
+        </div>
+      </div>
+
+      <div class="heatmap" id="heatmap"></div>
+
+      <div class="compare">
+        <div>الآن: <span id="nowVal">0</span></div>
+        <div>قبل دقيقة: <span id="min1">0</span></div>
+        <div>قبل 5 دقائق: <span id="min5">0</span></div>
+        <div>تغير %: <span id="changePct">0%</span></div>
+        <div id="prediction" class="prediction"></div>
+      </div>
+
+    </section>
+
+    <section class="card">
+      <h3>قراءات الحساس</h3>
+      <ul class="sensors">
+        <li>الدخان: <strong id="smokeVal">0</strong></li>
+        <li>ثاني أكسيد الكربون CO₂: <strong id="coVal">0</strong></li>
+        <li>PM2.5: <strong id="pmVal">0</strong></li>
+        <li>درجة الحرارة: <strong id="tempVal">0</strong>°C</li>
+        <li>الرطوبة: <strong id="humVal">0</strong>%</li>
+        <li>MQ-135: <strong id="mqVal">غير متصل</strong></li>
+      </ul>
+
+      <div class="manual-controls" id="manualControls" style="display:none;">
+        <label>ضبط AQI يدوي:
+          <input id="manualRange" type="range" min="0" max="300" value="50"/>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="playSound" class="control-btn">تشغيل صوت</button>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <h3>الرسم البياني الزمني لـ AQI</h3>
+      <canvas id="aqiChart"></canvas>
+    </section>
+
+    <section class="card log-card">
+      <h3>سجل الأحداث</h3>
+      <div id="logBox" class="logBox"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <small>© 2025 — Developed by مصطفى العبد — Smart Environmental System V3</small>
+  </footer>
+
+</div>
+
+<div class="smoke" id="smokeLayer"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

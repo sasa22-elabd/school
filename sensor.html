@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sensor — MQ-135 Live</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app sensor-app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>صفحة الحساس الحقيقي — MQ-135</h1>
+      <p>Real Sensor Live</p>
+    </div>
+    <div class="controls">
+      <button id="disconnectBtn" class="control-btn">قطع الاتصال</button>
+      <button id="testBtn" class="control-btn">اختبار الحساس</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card big">
+      <h3>قراءات حية</h3>
+      <ul class="sensors">
+        <li>MQ-135: <strong id="mqStatus">جارى التوصيل...</strong></li>
+        <li>الدخان: <strong id="s_smoke">0</strong></li>
+        <li>CO₂: <strong id="s_co">0</strong></li>
+        <li>PM2.5: <strong id="s_pm">0</strong></li>
+        <li>درجة الحرارة: <strong id="s_temp">0</strong>°C</li>
+      </ul>
+    </section>
+
+    <section class="card chart-card">
+      <h3>AQI Live</h3>
+      <canvas id="sensorChart"></canvas>
+    </section>
+
+    <section class="card log-card">
+      <h3>سجل أجهزة الحساس</h3>
+      <div id="sensorLog" class="logBox"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Sensor Page — Ready to connect via Web Serial (Arduino)</small>
+  </footer>
+</div>
+
+<script src="sensor.js"></script>
+</body>
+</html>

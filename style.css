@@ -1,0 +1,49 @@
+/* style.css — Responsive modern */
+
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo',sans-serif; }
+body { background:#0d0f1a; color:#eaeef6; -webkit-font-smoothing:antialiased; }
+
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(90deg,#0f1724,#11121a);box-shadow:0 6px 30px rgba(0,0,0,0.6)}
+.topbar h1{font-size:18px; font-weight:800}
+.topbar p{font-size:12px;color:#9aa0b4}
+
+.control-btn{margin-left:8px;padding:8px 12px;border-radius:8px;border:none;background:#1f2430;color:#fff;cursor:pointer}
+.control-btn.accent{background:linear-gradient(90deg,#8a2be2,#5b2df7)}
+.control-btn:hover{opacity:0.95}
+
+.grid{display:grid;grid-template-columns:1fr 380px;gap:16px;padding:18px;max-width:1200px;margin:18px auto}
+@media(max-width:900px){ .grid{grid-template-columns:1fr; padding:12px} }
+
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:14px;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.6); border:1px solid rgba(255,255,255,0.02)}
+.card.big{min-height:280px}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+
+.mode-btn{padding:6px 9px;border-radius:8px;border:none;background:#151825;color:#d9def0;cursor:pointer}
+.mode-btn.active{background:linear-gradient(90deg,#00e6ff,#7af0ff); color:#02121a}
+
+.aqi-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.aqi-circle{width:160px;height:160px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(#00e6ff 0deg, rgba(255,255,255,0.02) 0deg);box-shadow:inset 0 -8px 30px rgba(0,0,0,0.6);transition:background .4s}
+.aqi-inner span{font-size:40px;font-weight:800}
+.status-box p{margin:6px 0;color:#bfc8da}
+
+.heatmap{height:12px;border-radius:8px;margin-top:12px;background:linear-gradient(90deg,#2ecc71,#f1c40f,#e67e22,#e74c3c,#8e44ad);box-shadow:0 6px 20px rgba(0,0,0,0.4)}
+.compare{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;color:#cbd5ee}
+.compare > div{background:rgba(255,255,255,0.02);padding:8px;border-radius:8px;font-size:13px}
+
+.sensors{list-style:none;padding:0;color:#c7d0e5}
+.sensors li{padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.03)}
+
+.chart-card canvas{width:100% !important;height:240px !important}
+
+.logBox{height:180px;overflow:auto;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));padding:10px;border-radius:8px;font-size:13px;color:#b8c0db}
+
+.smoke{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;background:url('https://png.pngtree.com/png-vector/20250729/ourmid/pngtree-red-skull-danger-warning-sign-png-image_16922557.webp') repeat center;opacity:0;transition:0.6s;mix-blend-mode:screen}
+.fan{font-size:44px;color:#00e6ff;display:none;position:relative}
+
+.boot-screen{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg,#05060a,#091022);display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:9999}
+.loader{width:60px;height:60px;border:6px solid rgba(255,255,255,0.03);border-top-color:#00e6ff;border-radius:50%;animation:spin 1s linear infinite;margin:10px}
+.enter-btn{padding:10px 18px;border-radius:8px;border:none;background:#00e6ff;color:#001;cursor:pointer}
+
+@keyframes spin{100%{transform:rotate(360deg)}}
+body.shake{animation:shake 0.3s infinite}
+@keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(4px)}50%{transform:translateX(-4px)}75%{transform:translateX(4px)}100%{transform:translateX(0)}}
